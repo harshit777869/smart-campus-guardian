@@ -1,0 +1,4251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Guardian</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+.hidden{
+    display:none!important;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.brand-icon{
+    width:75px;
+    height:75px;
+    margin:auto;
+    border-radius:22px;
+    background:#eff6ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+}
+
+.login-card h1{
+    margin-top:18px;
+    font-size:28px;
+}
+
+.login-subtitle{
+    color:#667085;
+    margin:10px 0 25px;
+}
+
+.login-card label,
+.modal-card label{
+    display:block;
+    text-align:left;
+    margin:14px 0 7px;
+    font-weight:600;
+}
+
+input,select,textarea{
+    width:100%;
+    border:1px solid #d8dee9;
+    padding:12px 14px;
+    border-radius:10px;
+    outline:none;
+    background:white;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#2563eb;
+}
+
+.login-btn,
+.primary-btn{
+    width:100%;
+    border:0;
+    padding:13px;
+    margin-top:18px;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:700;
+}
+
+.login-btn:hover,
+.primary-btn:hover{
+    background:#1d4ed8;
+}
+
+.login-create{
+    margin-top:20px;
+    color:#667085;
+}
+
+.login-create button{
+    border:0;
+    background:none;
+    color:#2563eb;
+    font-weight:700;
+}
+
+#loginMessage,
+#createMessage,
+#adminLoginMessage{
+    margin-top:12px;
+    font-weight:600;
+}
+
+
+/* APP */
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+.sidebar{
+    width:250px;
+    background:#111827;
+    color:white;
+    min-height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    padding:20px;
+    z-index:20;
+}
+
+.sidebar-brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:10px 5px 30px;
+}
+
+.brand-house{
+    width:45px;
+    height:45px;
+    background:#2563eb;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+}
+
+.sidebar-brand strong,
+.sidebar-brand span{
+    display:block;
+}
+
+.sidebar-brand span{
+    color:#93c5fd;
+    font-size:13px;
+    margin-top:3px;
+}
+
+.sidebar-nav{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.nav-item,
+.logout-btn{
+    border:0;
+    background:transparent;
+    color:#cbd5e1;
+    width:100%;
+    text-align:left;
+    padding:13px 14px;
+    border-radius:10px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.nav-item:hover,
+.nav-item.active{
+    background:#1d4ed8;
+    color:white;
+}
+
+.sidebar-bottom{
+    position:absolute;
+    left:20px;
+    right:20px;
+    bottom:20px;
+}
+
+.logout-btn{
+    color:#fca5a5;
+}
+
+.logout-btn:hover{
+    background:#7f1d1d;
+    color:white;
+}
+
+.main-content{
+    width:calc(100% - 250px);
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    min-height:85px;
+    background:white;
+    border-bottom:1px solid #e5e7eb;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 30px;
+}
+
+.menu-btn{
+    display:none;
+    border:0;
+    background:#eff6ff;
+    padding:9px;
+    border-radius:8px;
+}
+
+.welcome-title{
+    font-size:22px;
+    font-weight:800;
+}
+
+.topbar p{
+    color:#667085;
+    margin-top:4px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#dbeafe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    overflow:hidden;
+}
+
+.profile small{
+    display:block;
+    color:#667085;
+    margin-top:3px;
+}
+
+.page-section{
+    padding:30px;
+}
+
+.dashboard-hero{
+    background:linear-gradient(135deg,#1d4ed8,#4f46e5);
+    color:white;
+    border-radius:20px;
+    padding:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.eyebrow{
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#60a5fa;
+}
+
+.dashboard-hero .eyebrow{
+    color:#bfdbfe;
+}
+
+.dashboard-hero h1{
+    font-size:30px;
+    margin:10px 0;
+}
+
+.dashboard-hero p{
+    color:#dbeafe;
+}
+
+.hero-sos,
+.send-sos-btn{
+    border:0;
+    background:#dc2626;
+    color:white;
+    padding:14px 20px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    border-left:5px solid #2563eb;
+}
+
+.stat-card.green{border-color:#16a34a}
+.stat-card.orange{border-color:#f59e0b}
+.stat-card.red{border-color:#dc2626}
+
+.stat-icon{
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eff6ff;
+    font-size:22px;
+}
+
+.stat-card strong,
+.stat-card span{
+    display:block;
+}
+
+.stat-card strong{
+    font-size:27px;
+}
+
+.stat-card span{
+    color:#667085;
+    margin-top:4px;
+}
+
+.panel{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+    margin-bottom:25px;
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.panel-header p{
+    color:#667085;
+    margin-top:5px;
+}
+
+.view-all-btn{
+    border:0;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.quick-feature-grid,
+.all-features-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.feature-card{
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:18px;
+    background:white;
+    transition:.2s;
+}
+
+.feature-card:hover{
+    transform:translateY(-3px);
+    border-color:#93c5fd;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.feature-icon{
+    font-size:28px;
+}
+
+.feature-card h3{
+    margin:10px 0 6px;
+}
+
+.feature-card p{
+    color:#667085;
+    font-size:13px;
+}
+
+.feature-card button{
+    margin-top:12px;
+    width:100%;
+    border:0;
+    padding:9px;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-weight:700;
+}
+
+.dashboard-columns{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+.section-title h1{
+    margin:8px 0;
+    font-size:30px;
+}
+
+.section-title p{
+    color:#667085;
+}
+
+.search-box,
+.filter-bar{
+    display:flex;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.search-box{
+    background:white;
+    padding:10px 14px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+}
+
+.search-box input{
+    border:0;
+    padding:4px;
+}
+
+.filter-bar input{
+    flex:1;
+}
+
+.complaint-table-wrapper{
+    overflow:auto;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:950px;
+}
+
+th,td{
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid #edf0f4;
+}
+
+th{
+    background:#f8fafc;
+    font-size:13px;
+}
+
+td{
+    font-size:14px;
+}
+
+.status-badge{
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.status-processing{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.status-pending{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.status-progress{
+    background:#ffedd5;
+    color:#c2410c;
+}
+
+.status-resolved{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.action-btn{
+    border:0;
+    padding:7px 10px;
+    border-radius:7px;
+    color:white;
+    font-weight:700;
+    margin:2px;
+}
+
+.resolve-btn{
+    background:#16a34a;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.details-btn{
+    background:#2563eb;
+}
+
+.report-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.report-card{
+    background:white;
+    border-radius:16px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.report-card span{
+    font-size:30px;
+    display:block;
+}
+
+.report-card strong{
+    display:block;
+    font-size:30px;
+    margin:8px 0;
+}
+
+.report-card small{
+    color:#667085;
+}
+
+.settings-card{
+    background:white;
+    border-radius:16px;
+    padding:10px 20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.setting-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 5px;
+    border-bottom:1px solid #edf0f4;
+}
+
+.setting-row:last-child{
+    border:0;
+}
+
+.setting-row p{
+    color:#667085;
+    margin-top:5px;
+}
+
+.danger-small{
+    background:#dc2626;
+    color:white;
+    border:0;
+    padding:9px 15px;
+    border-radius:8px;
+}
+
+.switch input{
+    display:none;
+}
+
+.switch span{
+    display:block;
+    width:45px;
+    height:24px;
+    border-radius:20px;
+    background:#cbd5e1;
+    position:relative;
+}
+
+.switch span:after{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:white;
+    border-radius:50%;
+    top:3px;
+    left:3px;
+    transition:.2s;
+}
+
+.switch input:checked + span{
+    background:#2563eb;
+}
+
+.switch input:checked + span:after{
+    left:24px;
+}
+
+
+/* MODALS */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-card{
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+}
+
+.modal-close{
+    position:absolute;
+    right:15px;
+    top:12px;
+    border:0;
+    background:#f1f5f9;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    font-size:22px;
+}
+
+.modal-icon,
+.sos-big{
+    font-size:45px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.modal-card h2{
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.modal-card > p{
+    text-align:center;
+    color:#667085;
+    margin-bottom:20px;
+}
+
+.full{
+    width:100%;
+}
+
+#complaintDetails{
+    margin-top:20px;
+}
+
+.detail-row{
+    padding:12px;
+    background:#f8fafc;
+    border-radius:8px;
+    margin-bottom:8px;
+}
+
+.detail-row strong{
+    display:inline-block;
+    min-width:120px;
+}
+
+.sos-modal{
+    text-align:center;
+}
+
+.send-sos-btn{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .quick-feature-grid,
+    .all-features-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-columns{
+        grid-template-columns:1fr;
+    }
+
+    .report-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:750px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.25s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main-content{
+        width:100%;
+        margin-left:0;
+    }
+
+    .menu-btn{
+        display:inline-block;
+        margin-right:8px;
+    }
+
+    .topbar{
+        padding:15px;
+    }
+
+    .topbar .profile{
+        display:none;
+    }
+
+    .page-section{
+        padding:18px;
+    }
+
+    .dashboard-hero{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+@media(max-width:550px){
+
+    .stats-grid,
+    .quick-feature-grid,
+    .all-features-grid,
+    .report-grid{
+        grid-template-columns:1fr;
+    }
+
+    .login-card{
+        padding:25px;
+    }
+
+    .filter-bar{
+        flex-direction:column;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     STUDENT LOGIN
+========================================================= -->
+
+<div id="loginPage" class="login-page">
+
+    <div class="login-card">
+
+        <div class="brand-icon">🛡️</div>
+
+        <h1>Smart Campus Guardian</h1>
+
+        <p class="login-subtitle">
+            Intelligent Campus Safety & Student Management
+        </p>
+
+        <form id="loginForm">
+
+            <label>Roll Number</label>
+
+            <input
+                type="text"
+                id="loginRoll"
+                placeholder="Enter Roll Number"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button class="login-btn" type="submit">
+                Login →
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+        <div class="login-create">
+
+            Don't have an account?
+
+            <button
+                type="button"
+                onclick="openPopup('createAccountPopup')">
+                Create Account
+            </button>
+
+        </div>
+
+        <div class="login-create">
+
+            <button
+                type="button"
+                onclick="openPopup('adminLoginPopup')">
+                🔐 Admin Login
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CREATE ACCOUNT
+========================================================= -->
+
+<div id="createAccountPopup" class="modal">
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('createAccountPopup')">
+            ×
+        </button>
+
+        <div class="modal-icon">👨‍🎓</div>
+
+        <h2>Create Student Account</h2>
+
+        <p>
+            Create your account to access campus services.
+        </p>
+
+        <form id="createAccountForm">
+
+            <input
+                type="text"
+                id="createRoll"
+                placeholder="Roll Number"
+                required
+            >
+
+            <input
+                type="password"
+                id="createPassword"
+                placeholder="Create Password"
+                required
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                required
+            >
+
+            <button class="primary-btn" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="createMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ADMIN LOGIN
+========================================================= -->
+
+<div id="adminLoginPopup" class="modal">
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('adminLoginPopup')">
+            ×
+        </button>
+
+        <div class="modal-icon">🔐</div>
+
+        <h2>Admin Login</h2>
+
+        <p>
+            Access the Campus Administration Dashboard.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <label>Admin Username</label>
+
+            <input
+                type="text"
+                id="adminUsername"
+                placeholder="Admin Username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button
+                class="primary-btn"
+                type="submit">
+                🔐 Login as Admin
+            </button>
+
+        </form>
+
+        <p id="adminLoginMessage"></p>
+
+        <div style="
+            margin-top:15px;
+            background:#f8fafc;
+            padding:12px;
+            border-radius:9px;
+            font-size:13px;
+        ">
+            Demo Admin:<br>
+            <strong>Username:</strong> admin<br>
+            <strong>Password:</strong> admin123
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STUDENT APP
+========================================================= -->
+
+<div id="app" class="app hidden">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-house">🏠</div>
+
+            <div>
+                <strong>Smart Campus</strong>
+                <span>Guardian</span>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                onclick="showStudentSection('dashboard',this)">
+                📊
+                <span>Dashboard</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showStudentSection('featuresSection',this)">
+                🏫
+                <span>Campus Services</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showStudentSection('complaintsSection',this)">
+                📢
+                <span>Complaints</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="openPopup('lostFoundPopup')">
+                🔍
+                <span>Lost & Found</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="openPopup('sosPopup')">
+                🚨
+                <span>Emergency SOS</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showStudentSection('reportsSection',this)">
+                📈
+                <span>Reports</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="nav-item"
+                onclick="showStudentSection('settingsSection',this)">
+                ⚙️
+                <span>Settings</span>
+            </button>
+
+            <button
+                class="logout-btn"
+                onclick="studentLogout()">
+                ⇥
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <button
+                    class="menu-btn"
+                    onclick="toggleSidebar('app')">
+                    ☰
+                </button>
+
+                <div class="welcome-title">
+                    Welcome, <span id="welcomeUser">Student</span>
+                </div>
+
+                <p>
+                    Roll Number:
+                    <strong id="welcomeRoll">-</strong>
+                </p>
+
+            </div>
+
+            <div class="profile">
+
+                <div
+                    class="profile-avatar"
+                    id="profileAvatar"
+                    onclick="document.getElementById('profilePhotoInput').click()">
+                    👤
+                </div>
+
+                <div>
+
+                    <strong id="profileName">
+                        Student
+                    </strong>
+
+                    <small id="profileRoll">
+                        Roll Number: -
+                    </small>
+
+                </div>
+
+            </div>
+
+            <input
+                type="file"
+                id="profilePhotoInput"
+                accept="image/*"
+                style="display:none">
+
+        </header>
+
+
+        <!-- STUDENT DASHBOARD -->
+
+        <section id="dashboard" class="page-section">
+
+            <div class="dashboard-hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SMART CAMPUS CONTROL CENTER
+                    </span>
+
+                    <h1>
+                        Campus Complaint Dashboard
+                    </h1>
+
+                    <p>
+                        Report campus problems and track their progress.
+                    </p>
+
+                </div>
+
+                <button
+                    class="hero-sos"
+                    onclick="openPopup('sosPopup')">
+                    🚨 Emergency SOS
+                </button>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">📄</div>
+                    <div>
+                        <strong id="totalComplaints">0</strong>
+                        <span>Total Complaints</span>
+                    </div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <strong id="resolvedComplaints">0</strong>
+                        <span>Resolved</span>
+                    </div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">◷</div>
+                    <div>
+                        <strong id="progressComplaints">0</strong>
+                        <span>In Progress</span>
+                    </div>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="stat-icon">!</div>
+                    <div>
+                        <strong id="pendingComplaints">0</strong>
+                        <span>Pending</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Raise New Complaint</h2>
+                        <p>Select a service to report a problem.</p>
+                    </div>
+
+                    <button
+                        class="view-all-btn"
+                        onclick="showStudentSectionById('featuresSection')">
+                        View All Services →
+                    </button>
+
+                </div>
+
+                <div
+                    id="quickFeatures"
+                    class="quick-feature-grid">
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Recent Complaints</h2>
+                        <p>Latest complaints submitted by you.</p>
+                    </div>
+
+                    <button
+                        class="view-all-btn"
+                        onclick="showStudentSectionById('complaintsSection')">
+                        View All
+                    </button>
+
+                </div>
+
+                <div id="recentComplaints">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section
+            id="featuresSection"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    CAMPUS SERVICES
+                </span>
+
+                <h1>Campus Services</h1>
+
+                <p>
+                    Select a service and raise a complaint.
+                </p>
+
+            </div>
+
+            <div class="search-box">
+
+                🔎
+
+                <input
+                    id="featureSearch"
+                    placeholder="Search campus service...">
+
+            </div>
+
+            <div
+                id="allFeatures"
+                class="all-features-grid">
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT COMPLAINTS -->
+
+        <section
+            id="complaintsSection"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    ISSUE MANAGEMENT
+                </span>
+
+                <h1>My Complaints</h1>
+
+                <p>
+                    Track your submitted complaints.
+                </p>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    id="complaintSearch"
+                    placeholder="🔎 Search complaint...">
+
+                <select id="statusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="complaint-table-wrapper">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Feature</th>
+                        <th>Problem</th>
+                        <th>Student</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="complaintTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+
+        <section
+            id="reportsSection"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    CAMPUS ANALYTICS
+                </span>
+
+                <h1>Reports</h1>
+
+            </div>
+
+            <div class="report-grid">
+
+                <div class="report-card">
+                    <span>📊</span>
+                    <strong id="reportTotal">0</strong>
+                    <small>Total Complaints</small>
+                </div>
+
+                <div class="report-card">
+                    <span>🟢</span>
+                    <strong id="reportResolved">0</strong>
+                    <small>Resolved</small>
+                </div>
+
+                <div class="report-card">
+                    <span>🟠</span>
+                    <strong id="reportProgress">0</strong>
+                    <small>In Progress</small>
+                </div>
+
+                <div class="report-card">
+                    <span>🔴</span>
+                    <strong id="reportPending">0</strong>
+                    <small>Pending</small>
+                </div>
+
+                <div class="report-card">
+                    <span>🏫</span>
+                    <strong>42+</strong>
+                    <small>Campus Services</small>
+                </div>
+
+                <div class="report-card">
+                    <span>🛡️</span>
+                    <strong>24/7</strong>
+                    <small>Safety Support</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section
+            id="settingsSection"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    ACCOUNT
+                </span>
+
+                <h1>Settings</h1>
+
+            </div>
+
+            <div class="settings-card">
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Student Roll Number</strong>
+                        <p id="settingsRoll">-</p>
+                    </div>
+
+                    <span>🎓</span>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Campus Notifications</strong>
+                        <p>Complaint status notifications</p>
+                    </div>
+
+                    <label class="switch">
+                        <input
+                            type="checkbox"
+                            id="notificationToggle"
+                            checked>
+                        <span></span>
+                    </label>
+
+                </div>
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Clear Complaint History</strong>
+                        <p>Remove your locally stored complaints</p>
+                    </div>
+
+                    <button
+                        class="danger-small"
+                        onclick="clearMyComplaints()">
+                        Clear
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     ADMIN APP
+========================================================= -->
+
+<div id="adminApp" class="app hidden">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-house">🛡️</div>
+
+            <div>
+                <strong>Smart Campus</strong>
+                <span>Admin Panel</span>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                onclick="showAdminSection('adminDashboard',this)">
+                📊
+                <span>Dashboard</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showAdminSection('adminComplaints',this)">
+                📢
+                <span>Complaints</span>
+            </button>
+
+            <button
+                class="nav-item"
+                onclick="showAdminSection('adminStudents',this)">
+                🎓
+                <span>Students</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="logout-btn"
+                onclick="adminLogout()">
+                ⇥
+                <span>Admin Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <button
+                    class="menu-btn"
+                    onclick="toggleSidebar('adminApp')">
+                    ☰
+                </button>
+
+                <div class="welcome-title">
+                    Admin Dashboard
+                </div>
+
+                <p>
+                    Smart Campus Guardian Administration
+                </p>
+
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    🛡️
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Campus Admin</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ADMIN DASHBOARD -->
+
+        <section
+            id="adminDashboard"
+            class="page-section">
+
+            <div class="dashboard-hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ADMIN CONTROL CENTER
+                    </span>
+
+                    <h1>
+                        Campus Administration Dashboard
+                    </h1>
+
+                    <p>
+                        Monitor and manage student complaints.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">📄</div>
+                    <div>
+                        <strong id="adminTotal">0</strong>
+                        <span>Total Complaints</span>
+                    </div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">◷</div>
+                    <div>
+                        <strong id="adminProcessing">0</strong>
+                        <span>Processing</span>
+                    </div>
+                </div>
+
+                <div class="stat-card red">
+                    <div class="stat-icon">!</div>
+                    <div>
+                        <strong id="adminPending">0</strong>
+                        <span>Pending</span>
+                    </div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <strong id="adminResolved">0</strong>
+                        <span>Resolved</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Recent Complaints</h2>
+                        <p>Latest student complaints.</p>
+                    </div>
+
+                    <button
+                        class="view-all-btn"
+                        onclick="showAdminSectionById('adminComplaints')">
+                        View All →
+                    </button>
+
+                </div>
+
+                <div id="adminRecentComplaints">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN COMPLAINTS -->
+
+        <section
+            id="adminComplaints"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    ADMINISTRATION
+                </span>
+
+                <h1>All Student Complaints</h1>
+
+                <p>
+                    Manage complaints submitted by students.
+                </p>
+
+            </div>
+
+            <div class="filter-bar">
+
+                <input
+                    id="adminComplaintSearch"
+                    placeholder="🔎 Search complaint...">
+
+                <select id="adminStatusFilter">
+
+                    <option value="All">
+                        All Status
+                    </option>
+
+                    <option value="Processing">
+                        Processing
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="complaint-table-wrapper">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Feature</th>
+                        <th>Problem</th>
+                        <th>Student</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="adminComplaintTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN STUDENTS -->
+
+        <section
+            id="adminStudents"
+            class="page-section hidden">
+
+            <div class="section-title">
+
+                <span class="eyebrow">
+                    STUDENT MANAGEMENT
+                </span>
+
+                <h1>Registered Students</h1>
+
+                <p>
+                    Students registered on this device.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Student Accounts</h2>
+
+                    <strong id="adminStudentCount">
+                        0 Students
+                    </strong>
+
+                </div>
+
+                <div id="adminStudentList">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     COMPLAINT MODAL
+========================================================= -->
+
+<div id="complaintPopup" class="modal">
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('complaintPopup')">
+            ×
+        </button>
+
+        <div class="modal-icon">📝</div>
+
+        <h2 id="complaintTitle">
+            Smart Complaint
+        </h2>
+
+        <p>
+            Report your campus problem.
+        </p>
+
+        <form id="complaintForm">
+
+            <input
+                type="hidden"
+                id="selectedFeature">
+
+            <label>Student Name</label>
+
+            <input
+                id="studentName"
+                placeholder="Enter your name"
+                required>
+
+            <label>Problem</label>
+
+            <select
+                id="problem"
+                required>
+
+                <option value="">
+                    Select Problem
+                </option>
+
+            </select>
+
+            <input
+                id="otherProblem"
+                class="hidden"
+                placeholder="Enter your problem">
+
+            <label>Priority</label>
+
+            <select
+                id="priority"
+                required>
+
+                <option value="">
+                    Select Priority
+                </option>
+
+                <option value="High">
+                    🔴 High
+                </option>
+
+                <option value="Medium">
+                    🟠 Medium
+                </option>
+
+                <option value="Low">
+                    🟢 Low
+                </option>
+
+            </select>
+
+            <label>Location</label>
+
+            <input
+                id="complaintLocation"
+                placeholder="Room / Block / Location"
+                required>
+
+            <label>Description</label>
+
+            <textarea
+                id="description"
+                rows="4"
+                placeholder="Describe your problem..."
+                required></textarea>
+
+            <button
+                class="primary-btn"
+                type="submit">
+                🚀 Submit Complaint
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     SOS MODAL
+========================================================= -->
+
+<div id="sosPopup" class="modal">
+
+    <div class="modal-card sos-modal">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('sosPopup')">
+            ×
+        </button>
+
+        <div class="sos-big">🚨</div>
+
+        <h2>Emergency SOS</h2>
+
+        <p>
+            Use SOS only for a genuine campus emergency.
+        </p>
+
+        <button
+            class="send-sos-btn"
+            onclick="sendSOS()">
+            🚨 SEND EMERGENCY ALERT
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     LOST & FOUND
+========================================================= -->
+
+<div id="lostFoundPopup" class="modal">
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('lostFoundPopup')">
+            ×
+        </button>
+
+        <div class="modal-icon">🔍</div>
+
+        <h2>Lost & Found</h2>
+
+        <p>
+            Report a lost or found item.
+        </p>
+
+        <form id="lostFoundForm">
+
+            <input
+                id="itemName"
+                placeholder="Item Name"
+                required>
+
+            <input
+                id="itemLocation"
+                placeholder="Location"
+                required>
+
+            <select
+                id="itemStatus"
+                required>
+
+                <option value="">
+                    Select Status
+                </option>
+
+                <option value="Lost">
+                    Lost
+                </option>
+
+                <option value="Found">
+                    Found
+                </option>
+
+            </select>
+
+            <textarea
+                id="itemDescription"
+                rows="3"
+                placeholder="Description"
+                required></textarea>
+
+            <button
+                class="primary-btn"
+                type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     DETAILS
+========================================================= -->
+
+<div id="detailsPopup" class="modal">
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            onclick="closePopup('detailsPopup')">
+            ×
+        </button>
+
+        <div class="modal-icon">📋</div>
+
+        <h2>Complaint Details</h2>
+
+        <div id="complaintDetails">
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DATA
+========================================================= */
+
+const COMPLAINT_KEY = "complaints";
+const STUDENT_KEY = "students";
+const CURRENT_USER_KEY = "currentStudent";
+const ADMIN_KEY = "adminLoggedIn";
+
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "admin123";
+
+const PROCESSING_TIME = 5 * 60 * 1000;
+
+
+const FEATURES = [
+
+    ["🏫","Classroom","Classroom maintenance and facilities.",
+        ["Fan not working","Light not working","Desk/Bench damaged","Cleanliness issue","Other"]],
+
+    ["💡","Electricity","Electrical problems.",
+        ["Power failure","Switch damaged","Light problem","Fan problem","Other"]],
+
+    ["🚿","Water Supply","Water and drinking facilities.",
+        ["No water","Water leakage","Drinking water problem","Tap damaged","Other"]],
+
+    ["🧹","Cleanliness","Campus cleanliness.",
+        ["Dirty classroom","Dustbin full","Washroom dirty","Garbage problem","Other"]],
+
+    ["🚻","Washroom","Washroom maintenance.",
+        ["Cleaning required","Water problem","Tap damaged","Door damaged","Other"]],
+
+    ["📚","Library","Library services.",
+        ["Book unavailable","AC problem","Light problem","Noise issue","Other"]],
+
+    ["🖥️","Computer Lab","Computer laboratory.",
+        ["Computer not working","Internet problem","Software problem","AC problem","Other"]],
+
+    ["📶","Wi-Fi","Campus internet.",
+        ["No internet","Slow internet","Wi-Fi unavailable","Login problem","Other"]],
+
+    ["🏥","Medical","Medical support.",
+        ["First aid required","Medical room issue","Medicine unavailable","Other"]],
+
+    ["🍴","Cafeteria","Food and cafeteria.",
+        ["Food quality","Cleanliness","Water problem","Seating problem","Other"]],
+
+    ["🚌","Transport","Campus transport.",
+        ["Bus delay","Bus cleanliness","Driver issue","Route issue","Other"]],
+
+    ["🚗","Parking","Parking facilities.",
+        ["Parking unavailable","Security issue","Lighting issue","Other"]],
+
+    ["🔐","Security","Campus security.",
+        ["Security issue","Gate problem","ID issue","Suspicious activity","Other"]],
+
+    ["🌳","Garden","Campus garden.",
+        ["Maintenance","Garbage","Lighting","Watering","Other"]],
+
+    ["🏢","Hostel","Hostel facilities.",
+        ["Room issue","Electricity","Water","Cleanliness","Other"]],
+
+    ["⚽","Sports","Sports facilities.",
+        ["Equipment issue","Ground issue","Lighting","Maintenance","Other"]]
+
+];
+
+
+/* =========================================================
+   BASIC HELPERS
+========================================================= */
+
+function getComplaints(){
+
+    try{
+        return JSON.parse(
+            localStorage.getItem(COMPLAINT_KEY)
+        ) || [];
+    }catch(e){
+        return [];
+    }
+
+}
+
+
+function saveComplaints(data){
+
+    localStorage.setItem(
+        COMPLAINT_KEY,
+        JSON.stringify(data)
+    );
+
+}
+
+
+function getStudents(){
+
+    try{
+        return JSON.parse(
+            localStorage.getItem(STUDENT_KEY)
+        ) || [];
+    }catch(e){
+        return [];
+    }
+
+}
+
+
+function saveStudents(data){
+
+    localStorage.setItem(
+        STUDENT_KEY,
+        JSON.stringify(data)
+    );
+
+}
+
+
+function getId(c){
+
+    return c.id || c.complaintId || c.ID || "";
+
+}
+
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================================
+   POPUPS
+========================================================= */
+
+function openPopup(id){
+
+    const el = document.getElementById(id);
+
+    if(el){
+        el.classList.add("show");
+    }
+
+}
+
+
+function closePopup(id){
+
+    const el = document.getElementById(id);
+
+    if(el){
+        el.classList.remove("show");
+    }
+
+}
+
+
+window.onclick = function(e){
+
+    if(e.target.classList.contains("modal")){
+        e.target.classList.remove("show");
+    }
+
+};
+
+
+/* =========================================================
+   STUDENT ACCOUNT
+========================================================= */
+
+document.getElementById("createAccountForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const roll =
+        document.getElementById("createRoll").value.trim();
+
+    const password =
+        document.getElementById("createPassword").value;
+
+    const confirm =
+        document.getElementById("confirmPassword").value;
+
+    const message =
+        document.getElementById("createMessage");
+
+
+    if(password !== confirm){
+
+        message.textContent =
+            "Passwords do not match.";
+
+        message.style.color="#dc2626";
+
+        return;
+
+    }
+
+
+    const students = getStudents();
+
+
+    if(
+        students.some(
+            s => String(s.roll).toLowerCase() ===
+                 roll.toLowerCase()
+        )
+    ){
+
+        message.textContent =
+            "Account already exists.";
+
+        message.style.color="#dc2626";
+
+        return;
+
+    }
+
+
+    students.push({
+        roll:roll,
+        password:password,
+        createdAt:new Date().toLocaleString()
+    });
+
+
+    saveStudents(students);
+
+
+    message.textContent =
+        "Account created successfully.";
+
+    message.style.color="#16a34a";
+
+
+    setTimeout(function(){
+
+        closePopup("createAccountPopup");
+
+        document.getElementById(
+            "createAccountForm"
+        ).reset();
+
+        message.textContent="";
+
+    },800);
+
+});
+
+
+/* =========================================================
+   STUDENT LOGIN
+========================================================= */
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const roll =
+        document.getElementById("loginRoll").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const message =
+        document.getElementById("loginMessage");
+
+
+    const students = getStudents();
+
+    const student =
+        students.find(
+            s =>
+            String(s.roll).toLowerCase() ===
+            roll.toLowerCase() &&
+            s.password === password
+        );
+
+
+    if(!student){
+
+        message.textContent =
+            "Invalid Roll Number or Password.";
+
+        message.style.color="#dc2626";
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        CURRENT_USER_KEY,
+        JSON.stringify(student)
+    );
+
+
+    loginStudent(student);
+
+});
+
+
+function loginStudent(student){
+
+    document.getElementById(
+        "loginPage"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "adminApp"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "app"
+    ).classList.remove("hidden");
+
+
+    document.getElementById(
+        "welcomeUser"
+    ).textContent =
+        "Student";
+
+    document.getElementById(
+        "welcomeRoll"
+    ).textContent =
+        student.roll;
+
+    document.getElementById(
+        "profileRoll"
+    ).textContent =
+        "Roll Number: " + student.roll;
+
+    document.getElementById(
+        "settingsRoll"
+    ).textContent =
+        student.roll;
+
+
+    renderFeatures();
+    renderStudentComplaints();
+    updateStudentDashboard();
+
+}
+
+
+/* =========================================================
+   STUDENT LOGOUT
+========================================================= */
+
+function studentLogout(){
+
+    localStorage.removeItem(
+        CURRENT_USER_KEY
+    );
+
+    document.getElementById(
+        "app"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "loginPage"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "loginForm"
+    ).reset();
+
+}
+
+
+window.studentLogout = studentLogout;
+
+
+/* =========================================================
+   STUDENT NAVIGATION
+========================================================= */
+
+function showStudentSection(id,button){
+
+    document
+        .querySelectorAll("#app .page-section")
+        .forEach(
+            s => s.classList.add("hidden")
+        );
+
+
+    document.getElementById(id)
+        .classList.remove("hidden");
+
+
+    document
+        .querySelectorAll("#app .nav-item")
+        .forEach(
+            b => b.classList.remove("active")
+        );
+
+
+    if(button){
+        button.classList.add("active");
+    }
+
+
+    if(id==="complaintsSection"){
+        renderStudentComplaints();
+    }
+
+    if(id==="dashboard"){
+        updateStudentDashboard();
+    }
+
+}
+
+
+function showStudentSectionById(id){
+
+    showStudentSection(id,null);
+
+}
+
+
+window.showStudentSection = showStudentSection;
+window.showStudentSectionById = showStudentSectionById;
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+function renderFeatures(){
+
+    const quick =
+        document.getElementById("quickFeatures");
+
+    const all =
+        document.getElementById("allFeatures");
+
+
+    if(!quick || !all) return;
+
+
+    const html =
+        FEATURES.map(
+            (f,index)=>`
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ${f[0]}
+                </div>
+
+                <h3>
+                    ${escapeHTML(f[1])}
+                </h3>
+
+                <p>
+                    ${escapeHTML(f[2])}
+                </p>
+
+                <button
+                    onclick="openComplaint('${index}')">
+                    Raise Complaint
+                </button>
+
+            </div>
+
+        `
+        ).join("");
+
+
+    quick.innerHTML =
+        FEATURES.slice(0,8)
+        .map(
+            (f,index)=>`
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ${f[0]}
+                </div>
+
+                <h3>
+                    ${escapeHTML(f[1])}
+                </h3>
+
+                <button
+                    onclick="openComplaint('${index}')">
+                    Report
+                </button>
+
+            </div>
+
+        `
+        ).join("");
+
+
+    all.innerHTML = html;
+
+}
+
+
+document.getElementById("featureSearch")
+.addEventListener("input",function(){
+
+    const value =
+        this.value.toLowerCase();
+
+    document
+        .querySelectorAll("#allFeatures .feature-card")
+        .forEach(card=>{
+
+            card.style.display =
+                card.textContent
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+});
+
+
+/* =========================================================
+   COMPLAINT FORM
+========================================================= */
+
+function openComplaint(index){
+
+    const feature =
+        FEATURES[index];
+
+    document.getElementById(
+        "selectedFeature"
+    ).value =
+        feature[1];
+
+
+    document.getElementById(
+        "complaintTitle"
+    ).textContent =
+        feature[0] + " " + feature[1] + " Complaint";
+
+
+    const problem =
+        document.getElementById("problem");
+
+
+    problem.innerHTML =
+        `<option value="">Select Problem</option>` +
+        feature[3]
+        .map(
+            p=>`<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`
+        )
+        .join("");
+
+
+    document.getElementById(
+        "studentName"
+    ).value =
+        getCurrentStudent()?.roll || "";
+
+
+    openPopup("complaintPopup");
+
+}
+
+
+window.openComplaint = openComplaint;
+
+
+document.getElementById("problem")
+.addEventListener("change",function(){
+
+    const other =
+        document.getElementById("otherProblem");
+
+    if(this.value==="Other"){
+
+        other.classList.remove("hidden");
+        other.required=true;
+
+    }else{
+
+        other.classList.add("hidden");
+        other.required=false;
+
+    }
+
+});
+
+
+document.getElementById("complaintForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+
+    const student =
+        getCurrentStudent();
+
+
+    if(!student){
+
+        alert("Please login first.");
+        return;
+
+    }
+
+
+    let problem =
+        document.getElementById(
+            "problem"
+        ).value;
+
+
+    if(problem==="Other"){
+
+        problem =
+            document.getElementById(
+                "otherProblem"
+            ).value.trim();
+
+    }
+
+
+    const complaints =
+        getComplaints();
+
+
+    const complaint = {
+
+        id:
+            "CMP-" +
+            Date.now(),
+
+        feature:
+            document.getElementById(
+                "selectedFeature"
+            ).value,
+
+        problem:problem,
+
+        studentName:
+            document.getElementById(
+                "studentName"
+            ).value.trim(),
+
+        studentRoll:
+            student.roll,
+
+        priority:
+            document.getElementById(
+                "priority"
+            ).value,
+
+        location:
+            document.getElementById(
+                "complaintLocation"
+            ).value.trim(),
+
+        description:
+            document.getElementById(
+                "description"
+            ).value.trim(),
+
+        status:
+            "Processing",
+
+        processingStartedAt:
+            Date.now(),
+
+        date:
+            new Date().toLocaleString()
+
+    };
+
+
+    complaints.push(complaint);
+
+    saveComplaints(complaints);
+
+
+    alert(
+        "Complaint submitted successfully!\n\nComplaint ID: " +
+        complaint.id +
+        "\n\nStatus: Processing"
+    );
+
+
+    this.reset();
+
+    closePopup("complaintPopup");
+
+    renderStudentComplaints();
+    updateStudentDashboard();
+
+});
+
+
+/* =========================================================
+   CURRENT STUDENT
+========================================================= */
+
+function getCurrentStudent(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                CURRENT_USER_KEY
+            )
+        );
+
+    }catch(e){
+
+        return null;
+
+    }
+
+}
+
+
+/* =========================================================
+   PROCESSING → PENDING
+========================================================= */
+
+function updateComplaintTimers(){
+
+    const complaints =
+        getComplaints();
+
+    let changed=false;
+
+
+    complaints.forEach(c=>{
+
+        if(!c.status){
+
+            c.status="Processing";
+
+            c.processingStartedAt =
+                Date.now();
+
+            changed=true;
+
+        }
+
+
+        if(
+            c.status==="Processing" &&
+            !c.processingStartedAt
+        ){
+
+            c.processingStartedAt =
+                Date.now();
+
+            changed=true;
+
+        }
+
+
+        if(
+            c.status==="Processing" &&
+            Date.now()-c.processingStartedAt >=
+            PROCESSING_TIME
+        ){
+
+            c.status="Pending";
+
+            c.pendingAt=Date.now();
+
+            changed=true;
+
+        }
+
+    });
+
+
+    if(changed){
+
+        saveComplaints(
+            complaints
+        );
+
+        renderStudentComplaints();
+        updateStudentDashboard();
+
+        if(
+            !document
+            .getElementById("adminApp")
+            .classList.contains("hidden")
+        ){
+
+            renderAdminComplaints();
+            updateAdminDashboard();
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   STUDENT COMPLAINT TABLE
+========================================================= */
+
+function renderStudentComplaints(){
+
+    const body =
+        document.getElementById(
+            "complaintTableBody"
+        );
+
+    if(!body) return;
+
+
+    const student =
+        getCurrentStudent();
+
+
+    if(!student){
+
+        body.innerHTML="";
+        return;
+
+    }
+
+
+    const search =
+        (
+            document.getElementById(
+                "complaintSearch"
+            )?.value || ""
+        ).toLowerCase();
+
+
+    const filter =
+        document.getElementById(
+            "statusFilter"
+        )?.value || "All";
+
+
+    const complaints =
+        getComplaints()
+        .filter(
+            c =>
+            String(
+                c.studentRoll
+            ).toLowerCase() ===
+            String(
+                student.roll
+            ).toLowerCase()
+        )
+        .filter(c=>{
+
+            const text =
+                (
+                    c.id+" "+
+                    c.feature+" "+
+                    c.problem+" "+
+                    c.description
+                ).toLowerCase();
+
+
+            return (
+                text.includes(search) &&
+                (
+                    filter==="All" ||
+                    c.status===filter
+                )
+            );
+
+        });
+
+
+    if(!complaints.length){
+
+        body.innerHTML=`
+            <tr>
+                <td colspan="8"
+                    style="text-align:center;">
+                    No complaints found.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+
+    body.innerHTML =
+        complaints
+        .slice()
+        .reverse()
+        .map(c=>`
+
+        <tr>
+
+            <td>${escapeHTML(getId(c))}</td>
+
+            <td>${escapeHTML(c.feature)}</td>
+
+            <td>${escapeHTML(c.problem)}</td>
+
+            <td>${escapeHTML(c.studentName)}</td>
+
+            <td>${escapeHTML(c.priority)}</td>
+
+            <td>
+                ${statusBadge(c.status)}
+            </td>
+
+            <td>${escapeHTML(c.date)}</td>
+
+            <td>
+
+                <button
+                    class="action-btn details-btn"
+                    onclick="showComplaintDetails('${getId(c)}')">
+                    View
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+
+    renderRecentComplaints(complaints);
+
+}
+
+
+function statusBadge(status){
+
+    let cls="status-processing";
+
+    if(status==="Pending")
+        cls="status-pending";
+
+    if(status==="In Progress")
+        cls="status-progress";
+
+    if(status==="Resolved")
+        cls="status-resolved";
+
+
+    return `
+        <span class="status-badge ${cls}">
+            ${escapeHTML(status)}
+        </span>
+    `;
+
+}
+
+
+/* =========================================================
+   RECENT COMPLAINTS
+========================================================= */
+
+function renderRecentComplaints(complaints){
+
+    const box =
+        document.getElementById(
+            "recentComplaints"
+        );
+
+    if(!box) return;
+
+
+    if(!complaints.length){
+
+        box.innerHTML=
+            "<p>No complaints submitted yet.</p>";
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        complaints
+        .slice()
+        .reverse()
+        .slice(0,5)
+        .map(c=>`
+
+        <div style="
+            padding:14px;
+            border-bottom:1px solid #edf0f4;
+            display:flex;
+            justify-content:space-between;
+            gap:15px;
+        ">
+
+            <div>
+
+                <strong>
+                    ${escapeHTML(getId(c))}
+                </strong>
+
+                <p style="margin-top:5px;">
+                    ${escapeHTML(c.feature)}
+                    -
+                    ${escapeHTML(c.problem)}
+                </p>
+
+            </div>
+
+            ${statusBadge(c.status)}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   STUDENT DASHBOARD STATS
+========================================================= */
+
+function updateStudentDashboard(){
+
+    const student =
+        getCurrentStudent();
+
+    if(!student) return;
+
+
+    const complaints =
+        getComplaints()
+        .filter(
+            c =>
+            String(c.studentRoll).toLowerCase() ===
+            String(student.roll).toLowerCase()
+        );
+
+
+    const total=complaints.length;
+
+    const resolved=
+        complaints.filter(
+            c=>c.status==="Resolved"
+        ).length;
+
+    const pending=
+        complaints.filter(
+            c=>c.status==="Pending"
+        ).length;
+
+    const progress=
+        complaints.filter(
+            c=>
+            c.status==="Processing" ||
+            c.status==="In Progress"
+        ).length;
+
+
+    document.getElementById(
+        "totalComplaints"
+    ).textContent=total;
+
+    document.getElementById(
+        "resolvedComplaints"
+    ).textContent=resolved;
+
+    document.getElementById(
+        "pendingComplaints"
+    ).textContent=pending;
+
+    document.getElementById(
+        "progressComplaints"
+    ).textContent=progress;
+
+
+    document.getElementById(
+        "reportTotal"
+    ).textContent=total;
+
+    document.getElementById(
+        "reportResolved"
+    ).textContent=resolved;
+
+    document.getElementById(
+        "reportPending"
+    ).textContent=pending;
+
+    document.getElementById(
+        "reportProgress"
+    ).textContent=progress;
+
+
+    renderRecentComplaints(
+        complaints
+    );
+
+}
+
+
+/* =========================================================
+   SEARCH EVENTS
+========================================================= */
+
+document.getElementById(
+    "complaintSearch"
+).addEventListener(
+    "input",
+    renderStudentComplaints
+);
+
+
+document.getElementById(
+    "statusFilter"
+).addEventListener(
+    "change",
+    renderStudentComplaints
+);
+
+
+/* =========================================================
+   COMPLAINT DETAILS
+========================================================= */
+
+function showComplaintDetails(id){
+
+    const complaint =
+        getComplaints()
+        .find(
+            c =>
+            String(getId(c)) ===
+            String(id)
+        );
+
+
+    if(!complaint) return;
+
+
+    document.getElementById(
+        "complaintDetails"
+    ).innerHTML=`
+
+        <div class="detail-row">
+            <strong>ID:</strong>
+            ${escapeHTML(getId(complaint))}
+        </div>
+
+        <div class="detail-row">
+            <strong>Feature:</strong>
+            ${escapeHTML(complaint.feature)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Problem:</strong>
+            ${escapeHTML(complaint.problem)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Student:</strong>
+            ${escapeHTML(complaint.studentName)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Roll:</strong>
+            ${escapeHTML(complaint.studentRoll)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Priority:</strong>
+            ${escapeHTML(complaint.priority)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Location:</strong>
+            ${escapeHTML(complaint.location)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Status:</strong>
+            ${statusBadge(complaint.status)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Description:</strong>
+            ${escapeHTML(complaint.description)}
+        </div>
+
+        <div class="detail-row">
+            <strong>Date:</strong>
+            ${escapeHTML(complaint.date)}
+        </div>
+
+    `;
+
+
+    openPopup("detailsPopup");
+
+}
+
+
+window.showComplaintDetails =
+    showComplaintDetails;
+
+
+/* =========================================================
+   CLEAR STUDENT COMPLAINTS
+========================================================= */
+
+function clearMyComplaints(){
+
+    const student =
+        getCurrentStudent();
+
+    if(!student) return;
+
+
+    if(
+        !confirm(
+            "Clear all your complaints?"
+        )
+    ) return;
+
+
+    const complaints =
+        getComplaints()
+        .filter(
+            c =>
+            String(c.studentRoll).toLowerCase() !==
+            String(student.roll).toLowerCase()
+        );
+
+
+    saveComplaints(
+        complaints
+    );
+
+
+    renderStudentComplaints();
+    updateStudentDashboard();
+
+}
+
+
+window.clearMyComplaints =
+    clearMyComplaints;
+
+
+/* =========================================================
+   LOST FOUND
+========================================================= */
+
+document.getElementById(
+    "lostFoundForm"
+).addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        const reports =
+            JSON.parse(
+                localStorage.getItem(
+                    "lostFound"
+                ) || "[]"
+            );
+
+
+        reports.push({
+
+            item:
+                document.getElementById(
+                    "itemName"
+                ).value,
+
+            location:
+                document.getElementById(
+                    "itemLocation"
+                ).value,
+
+            status:
+                document.getElementById(
+                    "itemStatus"
+                ).value,
+
+            description:
+                document.getElementById(
+                    "itemDescription"
+                ).value,
+
+            date:
+                new Date().toLocaleString()
+
+        });
+
+
+        localStorage.setItem(
+            "lostFound",
+            JSON.stringify(reports)
+        );
+
+
+        alert(
+            "Lost & Found report submitted."
+        );
+
+
+        this.reset();
+
+        closePopup(
+            "lostFoundPopup"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SOS
+========================================================= */
+
+function sendSOS(){
+
+    const student =
+        getCurrentStudent();
+
+
+    const sosReports =
+        JSON.parse(
+            localStorage.getItem(
+                "sosReports"
+            ) || "[]"
+        );
+
+
+    sosReports.push({
+
+        student:
+            student?.roll || "Unknown",
+
+        time:
+            new Date().toLocaleString(),
+
+        status:
+            "Emergency Alert"
+
+    });
+
+
+    localStorage.setItem(
+        "sosReports",
+        JSON.stringify(sosReports)
+    );
+
+
+    alert(
+        "🚨 Emergency alert recorded.\nCampus security should be contacted immediately."
+    );
+
+
+    closePopup(
+        "sosPopup"
+    );
+
+}
+
+
+window.sendSOS=sendSOS;
+
+
+/* =========================================================
+   PROFILE PHOTO
+========================================================= */
+
+document.getElementById(
+    "profilePhotoInput"
+).addEventListener(
+    "change",
+    function(){
+
+        const file=this.files[0];
+
+        if(!file) return;
+
+
+        if(!file.type.startsWith("image/")){
+
+            alert(
+                "Please select an image."
+            );
+
+            return;
+
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload=function(e){
+
+            localStorage.setItem(
+                "studentProfilePhoto",
+                e.target.result
+            );
+
+
+            document.getElementById(
+                "profileAvatar"
+            ).style.backgroundImage =
+                `url("${e.target.result}")`;
+
+            document.getElementById(
+                "profileAvatar"
+            ).style.backgroundSize="cover";
+
+            document.getElementById(
+                "profileAvatar"
+            ).style.backgroundPosition="center";
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+/* =========================================================
+   ADMIN LOGIN
+========================================================= */
+
+document.getElementById(
+    "adminLoginForm"
+).addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+
+        const username =
+            document.getElementById(
+                "adminUsername"
+            ).value.trim();
+
+
+        const password =
+            document.getElementById(
+                "adminPassword"
+            ).value;
+
+
+        const message =
+            document.getElementById(
+                "adminLoginMessage"
+            );
+
+
+        if(
+            username===ADMIN_USERNAME &&
+            password===ADMIN_PASSWORD
+        ){
+
+            localStorage.setItem(
+                ADMIN_KEY,
+                "true"
+            );
+
+
+            message.textContent =
+                "Admin login successful.";
+
+            message.style.color =
+                "#16a34a";
+
+
+            setTimeout(function(){
+
+                closePopup(
+                    "adminLoginPopup"
+                );
+
+
+                document.getElementById(
+                    "loginPage"
+                ).classList.add("hidden");
+
+
+                document.getElementById(
+                    "app"
+                ).classList.add("hidden");
+
+
+                document.getElementById(
+                    "adminApp"
+                ).classList.remove("hidden");
+
+
+                updateAdminDashboard();
+                renderAdminComplaints();
+                renderAdminStudents();
+
+            },500);
+
+
+        }else{
+
+            message.textContent =
+                "Invalid admin username or password.";
+
+            message.style.color =
+                "#dc2626";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ADMIN NAVIGATION
+========================================================= */
+
+function showAdminSection(id,button){
+
+    document
+        .querySelectorAll(
+            "#adminApp .page-section"
+        )
+        .forEach(
+            s=>s.classList.add("hidden")
+        );
+
+
+    document.getElementById(id)
+        .classList.remove("hidden");
+
+
+    document
+        .querySelectorAll(
+            "#adminApp .nav-item"
+        )
+        .forEach(
+            b=>b.classList.remove("active")
+        );
+
+
+    if(button)
+        button.classList.add("active");
+
+
+    if(id==="adminDashboard")
+        updateAdminDashboard();
+
+    if(id==="adminComplaints")
+        renderAdminComplaints();
+
+    if(id==="adminStudents")
+        renderAdminStudents();
+
+}
+
+
+function showAdminSectionById(id){
+
+    showAdminSection(id,null);
+
+}
+
+
+window.showAdminSection =
+    showAdminSection;
+
+window.showAdminSectionById =
+    showAdminSectionById;
+
+
+/* =========================================================
+   ADMIN DASHBOARD
+========================================================= */
+
+function updateAdminDashboard(){
+
+    const complaints =
+        getComplaints();
+
+
+    const total =
+        complaints.length;
+
+    const processing =
+        complaints.filter(
+            c=>c.status==="Processing"
+        ).length;
+
+    const pending =
+        complaints.filter(
+            c=>c.status==="Pending"
+        ).length;
+
+    const resolved =
+        complaints.filter(
+            c=>c.status==="Resolved"
+        ).length;
+
+
+    document.getElementById(
+        "adminTotal"
+    ).textContent=total;
+
+    document.getElementById(
+        "adminProcessing"
+    ).textContent=processing;
+
+    document.getElementById(
+        "adminPending"
+    ).textContent=pending;
+
+    document.getElementById(
+        "adminResolved"
+    ).textContent=resolved;
+
+
+    const box =
+        document.getElementById(
+            "adminRecentComplaints"
+        );
+
+
+    if(!complaints.length){
+
+        box.innerHTML=
+            "<p>No complaints submitted yet.</p>";
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        complaints
+        .slice()
+        .reverse()
+        .slice(0,8)
+        .map(c=>`
+
+        <div style="
+            padding:14px;
+            border-bottom:1px solid #edf0f4;
+            display:flex;
+            justify-content:space-between;
+            gap:15px;
+        ">
+
+            <div>
+
+                <strong>
+                    ${escapeHTML(getId(c))}
+                </strong>
+
+                <p style="margin-top:5px;">
+                    ${escapeHTML(c.feature)}
+                    -
+                    ${escapeHTML(c.problem)}
+                </p>
+
+                <small>
+                    Student:
+                    ${escapeHTML(c.studentRoll)}
+                </small>
+
+            </div>
+
+            ${statusBadge(c.status)}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   ADMIN COMPLAINTS
+========================================================= */
+
+function renderAdminComplaints(){
+
+    const body =
+        document.getElementById(
+            "adminComplaintTableBody"
+        );
+
+
+    if(!body) return;
+
+
+    const search =
+        (
+            document.getElementById(
+                "adminComplaintSearch"
+            )?.value || ""
+        ).toLowerCase();
+
+
+    const filter =
+        document.getElementById(
+            "adminStatusFilter"
+        )?.value || "All";
+
+
+    const complaints =
+        getComplaints()
+        .filter(c=>{
+
+            const text =
+                (
+                    getId(c)+" "+
+                    c.feature+" "+
+                    c.problem+" "+
+                    c.studentName+" "+
+                    c.studentRoll+" "+
+                    c.description
+                ).toLowerCase();
+
+
+            return (
+                text.includes(search) &&
+                (
+                    filter==="All" ||
+                    c.status===filter
+                )
+            );
+
+        });
+
+
+    if(!complaints.length){
+
+        body.innerHTML=`
+
+            <tr>
+                <td colspan="8"
+                    style="text-align:center;">
+                    No complaints found.
+                </td>
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    body.innerHTML =
+        complaints
+        .slice()
+        .reverse()
+        .map(c=>`
+
+        <tr>
+
+            <td>
+                ${escapeHTML(getId(c))}
+            </td>
+
+            <td>
+                ${escapeHTML(c.feature)}
+            </td>
+
+            <td>
+                ${escapeHTML(c.problem)}
+            </td>
+
+            <td>
+                ${escapeHTML(c.studentName)}
+                <br>
+                <small>
+                    ${escapeHTML(c.studentRoll)}
+                </small>
+            </td>
+
+            <td>
+                ${escapeHTML(c.priority)}
+            </td>
+
+            <td>
+                ${statusBadge(c.status)}
+            </td>
+
+            <td>
+                ${escapeHTML(c.date)}
+            </td>
+
+            <td>
+
+                <button
+                    class="action-btn details-btn"
+                    onclick="showComplaintDetails('${getId(c)}')">
+                    View
+                </button>
+
+                ${
+                    c.status!=="Resolved"
+                    ?
+                    `<button
+                        class="action-btn resolve-btn"
+                        onclick="adminResolveComplaint('${getId(c)}')">
+                        ✓ Resolve
+                    </button>`
+                    :
+                    ""
+                }
+
+                <button
+                    class="action-btn delete-btn"
+                    onclick="adminDeleteComplaint('${getId(c)}')">
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+document.getElementById(
+    "adminComplaintSearch"
+).addEventListener(
+    "input",
+    renderAdminComplaints
+);
+
+
+document.getElementById(
+    "adminStatusFilter"
+).addEventListener(
+    "change",
+    renderAdminComplaints
+);
+
+
+/* =========================================================
+   ADMIN RESOLVE
+========================================================= */
+
+function adminResolveComplaint(id){
+
+    const complaints =
+        getComplaints();
+
+
+    const complaint =
+        complaints.find(
+            c =>
+            String(getId(c))===
+            String(id)
+        );
+
+
+    if(!complaint) return;
+
+
+    complaint.status =
+        "Resolved";
+
+    complaint.resolvedAt =
+        Date.now();
+
+
+    saveComplaints(
+        complaints
+    );
+
+
+    renderAdminComplaints();
+    updateAdminDashboard();
+
+
+    if(
+        !document
+        .getElementById("app")
+        .classList.contains("hidden")
+    ){
+
+        renderStudentComplaints();
+        updateStudentDashboard();
+
+    }
+
+
+    alert(
+        "Complaint marked as Resolved."
+    );
+
+}
+
+
+window.adminResolveComplaint =
+    adminResolveComplaint;
+
+
+/* =========================================================
+   ADMIN DELETE
+========================================================= */
+
+function adminDeleteComplaint(id){
+
+    if(
+        !confirm(
+            "Are you sure you want to delete this complaint?"
+        )
+    ) return;
+
+
+    let complaints =
+        getComplaints();
+
+
+    complaints =
+        complaints.filter(
+            c =>
+            String(getId(c)) !==
+            String(id)
+        );
+
+
+    saveComplaints(
+        complaints
+    );
+
+
+    renderAdminComplaints();
+    updateAdminDashboard();
+
+}
+
+
+window.adminDeleteComplaint =
+    adminDeleteComplaint;
+
+
+/* =========================================================
+   ADMIN STUDENTS
+========================================================= */
+
+function renderAdminStudents(){
+
+    const box =
+        document.getElementById(
+            "adminStudentList"
+        );
+
+
+    const count =
+        document.getElementById(
+            "adminStudentCount"
+        );
+
+
+    const students =
+        getStudents();
+
+
+    count.textContent =
+        students.length +
+        " Student" +
+        (students.length===1 ? "" : "s");
+
+
+    if(!students.length){
+
+        box.innerHTML=
+            "<p>No student accounts registered.</p>";
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        students.map(
+            (s,index)=>`
+
+            <div style="
+                padding:15px;
+                border-bottom:1px solid #edf0f4;
+                display:flex;
+                justify-content:space-between;
+            ">
+
+                <div>
+
+                    <strong>
+                        🎓 Student ${index+1}
+                    </strong>
+
+                    <p style="margin-top:5px;">
+                        Roll Number:
+                        ${escapeHTML(s.roll)}
+                    </p>
+
+                    <small>
+                        Account Created:
+                        ${escapeHTML(s.createdAt)}
+                    </small>
+
+                </div>
+
+                <span>
+                    ✅ Active
+                </span>
+
+            </div>
+
+        `
+        ).join("");
+
+}
+
+
+/* =========================================================
+   ADMIN LOGOUT
+========================================================= */
+
+function adminLogout(){
+
+    localStorage.removeItem(
+        ADMIN_KEY
+    );
+
+
+    document.getElementById(
+        "adminApp"
+    ).classList.add("hidden");
+
+
+    document.getElementById(
+        "loginPage"
+    ).classList.remove("hidden");
+
+
+    document.getElementById(
+        "adminLoginForm"
+    ).reset();
+
+}
+
+
+window.adminLogout =
+    adminLogout;
+
+
+/* =========================================================
+   SIDEBAR MOBILE
+========================================================= */
+
+function toggleSidebar(appId){
+
+    const app =
+        document.getElementById(
+            appId || "app"
+        );
+
+
+    const sidebar =
+        app.querySelector(
+            ".sidebar"
+        );
+
+
+    if(sidebar)
+        sidebar.classList.toggle("open");
+
+}
+
+
+window.toggleSidebar =
+    toggleSidebar;
+
+
+/* =========================================================
+   INITIAL LOAD
+========================================================= */
+
+function initialize(){
+
+    renderFeatures();
+
+    updateComplaintTimers();
+
+
+    setInterval(
+        updateComplaintTimers,
+        1000
+    );
+
+
+    const adminLogged =
+        localStorage.getItem(
+            ADMIN_KEY
+        );
+
+
+    const currentStudent =
+        getCurrentStudent();
+
+
+    if(adminLogged==="true"){
+
+        document.getElementById(
+            "loginPage"
+        ).classList.add("hidden");
+
+        document.getElementById(
+            "adminApp"
+        ).classList.remove("hidden");
+
+        updateAdminDashboard();
+        renderAdminComplaints();
+        renderAdminStudents();
+
+        return;
+
+    }
+
+
+    if(currentStudent){
+
+        loginStudent(
+            currentStudent
+        );
+
+    }
+
+}
+
+
+initialize();
+
+</script>
+
+</body>
+</html>
+```

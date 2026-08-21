@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "id": "ADMIN-001",
+      "name": "Campus Admin",
+      "rollNumber": "ADMIN",
+      "password": "admin123",
+      "role": "admin",
+      "createdAt": "2026-08-19T13:37:57.890Z"
+    }
+  ],
+  "complaints": [],
+  "lostFound": [],
+  "sos": []
+}
